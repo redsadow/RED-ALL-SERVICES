@@ -1,0 +1,2701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RED ALL SERVICE - One Portal. All Solutions.</title>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts (Inter) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --red-main: #d3121d;
+            --red-hover: #b00e17;
+            --bg-light: #f8fafc;
+            --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+            
+            /* Service Colors */
+            --pdf-color: #e11d48;
+            --img-color: #0284c7;
+            --pvc-color: #16a34a;
+            --other-color: #7c3aed;
+            --rtps-color: #ea580c;
+            --aadhaar-color: #0d9488;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: #f1f5f9;
+            color: #1e293b;
+            overflow-x: hidden;
+        }
+
+        /* =========================================
+           LOGIN DASHBOARD STYLES
+        ========================================= */
+        #login-dashboard {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 40%, #f1f5f9 100%);
+            padding: 1.5rem;
+            position: relative;
+        }
+
+        .login-wrapper {
+            width: 100%;
+            max-width: 1120px;
+            background: #ffffff;
+            border-radius: 24px;
+            box-shadow: 0 25px 50px -12px rgba(211, 18, 29, 0.15);
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 0.78fr 1.22fr;
+            border: 1px solid #fee2e2;
+            align-items: stretch;
+        }
+
+        /* Left Brand Panel */
+        .login-brand-panel {
+            background: linear-gradient(145deg, #d3121d 0%, #991b1b 100%);
+            color: #ffffff;
+            padding: 3rem 2.25rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-brand-panel::before {
+            content: '';
+            position: absolute;
+            width: 260px;
+            height: 260px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 50%;
+            top: -80px;
+            right: -80px;
+        }
+
+        .login-brand-panel::after {
+            content: '';
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 50%;
+            bottom: -50px;
+            left: -50px;
+        }
+
+        .login-brand-header {
+            position: relative;
+            z-index: 2;
+        }
+
+        .login-logo-badge {
+            display: inline-block;
+            background: #ffffff;
+            color: var(--red-main);
+            font-weight: 900;
+            font-size: 1rem;
+            padding: 6px 14px;
+            border-radius: 50px;
+            letter-spacing: 1px;
+            margin-bottom: 1.2rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .login-brand-header h1 {
+            font-size: 2rem;
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 0.75rem;
+        }
+
+        .login-brand-header p {
+            color: #fee2e2;
+            font-size: 0.92rem;
+            line-height: 1.5;
+        }
+
+        .login-features-list {
+            position: relative;
+            z-index: 2;
+            margin: 2rem 0;
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .login-features-list li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.88rem;
+            font-weight: 500;
+            color: #fff1f2;
+        }
+
+        .login-features-list li i {
+            width: 30px;
+            height: 30px;
+            background: rgba(255, 255, 255, 0.18);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            flex-shrink: 0;
+        }
+
+        .login-brand-footer {
+            position: relative;
+            z-index: 2;
+            font-size: 0.78rem;
+            color: #fecaca;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            padding-top: 1rem;
+        }
+
+        /* Right Form Panel */
+        .login-form-panel {
+            padding: 1.75rem 2.25rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            background: #ffffff;
+            min-height: 540px;
+        }
+
+        .login-form-header {
+            margin-bottom: 1.25rem;
+        }
+
+        .login-form-header h2 {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 0.25rem;
+        }
+
+        .login-form-header p {
+            color: #64748b;
+            font-size: 0.85rem;
+        }
+
+        .form-grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .form-group {
+            margin-bottom: 0.95rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 0.35rem;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-wrapper i.input-icon {
+            position: absolute;
+            left: 12px;
+            color: #94a3b8;
+            font-size: 0.88rem;
+            pointer-events: none;
+        }
+
+        .input-wrapper input,
+        .input-wrapper select {
+            width: 100%;
+            padding: 10px 36px 10px 36px;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 0.88rem;
+            color: #0f172a;
+            background: #f8fafc;
+            transition: all 0.2s;
+            outline: none;
+        }
+
+        .input-wrapper input[type="file"] {
+            padding: 7px 10px 7px 36px;
+            font-size: 0.8rem;
+        }
+
+        .input-wrapper input:focus,
+        .input-wrapper select:focus {
+            border-color: var(--red-main);
+            background: #ffffff;
+            box-shadow: 0 0 0 3px rgba(211, 18, 29, 0.1);
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 12px;
+            background: none;
+            border: none;
+            color: #94a3b8;
+            cursor: pointer;
+            font-size: 0.9rem;
+            padding: 4px;
+        }
+
+        .toggle-password:hover {
+            color: #475569;
+        }
+
+        /* Photo Upload Preview */
+        .photo-upload-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .photo-preview-box {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 2px solid #e2e8f0;
+            background: #f8fafc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            flex-shrink: 0;
+            color: #94a3b8;
+        }
+
+        .photo-preview-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Captcha Styling */
+        .captcha-row {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .captcha-box {
+            background: linear-gradient(135deg, #fee2e2, #f1f5f9);
+            border: 1.5px dashed #dc2626;
+            color: #991b1b;
+            font-family: 'Courier New', monospace;
+            font-weight: 900;
+            font-size: 1.05rem;
+            letter-spacing: 3px;
+            padding: 8px 14px;
+            border-radius: 10px;
+            user-select: none;
+            white-space: nowrap;
+        }
+
+        .btn-refresh-captcha {
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            color: #334155;
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .btn-refresh-captcha:hover {
+            background: #e2e8f0;
+            color: var(--red-main);
+        }
+
+        /* Terms & Conditions Consent Box */
+        .terms-consent-box {
+            background: #fff1f2;
+            border: 1px solid #fecaca;
+            border-radius: 10px;
+            padding: 10px 12px;
+            margin-bottom: 1rem;
+            font-size: 0.78rem;
+            color: #334155;
+            line-height: 1.45;
+        }
+
+        .terms-consent-box label {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .terms-consent-box input[type="checkbox"] {
+            accent-color: var(--red-main);
+            width: 16px;
+            height: 16px;
+            margin-top: 2px;
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+
+        .terms-link {
+            color: var(--red-main);
+            font-weight: 700;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.15rem;
+            font-size: 0.82rem;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            color: #475569;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .remember-me input {
+            accent-color: var(--red-main);
+            width: 15px;
+            height: 15px;
+            cursor: pointer;
+        }
+
+        .forgot-link {
+            color: var(--red-main);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .forgot-link:hover {
+            text-decoration: underline;
+        }
+
+        .btn-login-submit {
+            width: 100%;
+            min-height: 48px;
+            padding: 13px 16px;
+            background: linear-gradient(135deg, #e11d48 0%, #b91c1c 100%);
+            color: #ffffff;
+            border: 2px solid #991b1b;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 800;
+            letter-spacing: 0.3px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 8px 20px -5px rgba(211, 18, 29, 0.55);
+            transition: all 0.2s ease;
+            margin-top: 0.5rem;
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .btn-login-submit:hover {
+            background: linear-gradient(135deg, #be123c 0%, #991b1b 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px -6px rgba(211, 18, 29, 0.65);
+        }
+
+        .btn-login-submit:active {
+            transform: translateY(0);
+        }
+
+        .demo-hint {
+            margin-top: 1rem;
+            padding: 8px 12px;
+            background: #f8fafc;
+            border: 1px dashed #cbd5e1;
+            border-radius: 10px;
+            font-size: 0.78rem;
+            color: #475569;
+            text-align: center;
+        }
+
+        .demo-hint strong {
+            color: #0f172a;
+        }
+
+        .login-error {
+            display: none;
+            background: #fef2f2;
+            color: #b91c1c;
+            border: 1px solid #fecaca;
+            padding: 9px 12px;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            font-weight: 500;
+            margin-bottom: 0.9rem;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Auth Mode Tabs */
+        .auth-tabs {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            background: #f1f5f9;
+            padding: 5px;
+            border-radius: 12px;
+            margin-bottom: 1.25rem;
+            gap: 5px;
+        }
+
+        .auth-tab {
+            border: none;
+            background: transparent;
+            padding: 9px 6px;
+            border-radius: 8px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #475569;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .auth-tab.active {
+            background: #ffffff;
+            color: var(--red-main);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+        }
+
+        .auth-tab.official-tab.active {
+            background: #0f172a;
+            color: #ffffff;
+        }
+
+        .btn-official-submit {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border: 2px solid #020617;
+            box-shadow: 0 8px 20px -5px rgba(15, 23, 42, 0.55);
+        }
+
+        .btn-official-submit:hover {
+            background: linear-gradient(135deg, #334155 0%, #0f172a 100%);
+            box-shadow: 0 12px 24px -6px rgba(15, 23, 42, 0.65);
+        }
+
+        .login-success {
+            display: none;
+            background: #f0fdf4;
+            color: #166534;
+            border: 1px solid #bbf7d0;
+            padding: 9px 12px;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            font-weight: 500;
+            margin-bottom: 0.9rem;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* =========================================
+           OFFICIAL DASHBOARD STYLES
+        ========================================= */
+        #official-dashboard {
+            display: none;
+            min-height: 100vh;
+            background: #f1f5f9;
+        }
+
+        .official-header {
+            background: #0f172a;
+            color: #ffffff;
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .official-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .official-badge {
+            background: var(--red-main);
+            color: #ffffff;
+            font-size: 0.7rem;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 20px;
+            letter-spacing: 0.8px;
+        }
+
+        .official-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: var(--card-shadow);
+            border: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .stat-info h3 {
+            font-size: 0.85rem;
+            color: #64748b;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .stat-info p {
+            font-size: 1.85rem;
+            font-weight: 800;
+            color: #0f172a;
+        }
+
+        .stat-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            color: #ffffff;
+        }
+
+        .dashboard-panel {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: var(--card-shadow);
+            border: 1px solid #e2e8f0;
+            overflow-x: auto;
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.25rem;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .panel-header h2 {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #0f172a;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        .data-table th, .data-table td {
+            padding: 12px 14px;
+            text-align: left;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 0.88rem;
+        }
+
+        .data-table th {
+            background: #f8fafc;
+            color: #475569;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.5px;
+        }
+
+        .status-pill {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            display: inline-block;
+        }
+
+        .status-approved { background: #dcfce7; color: #166534; }
+        .status-pending { background: #fef9c3; color: #854d0e; }
+        .status-review { background: #dbeafe; color: #1e40af; }
+
+        .btn-action {
+            padding: 6px 12px;
+            border-radius: 6px;
+            border: none;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            background: #0f172a;
+            color: #ffffff;
+        }
+
+        .btn-action:hover {
+            background: var(--red-main);
+        }
+
+        /* Hide Main Portal Initially */
+        #main-portal {
+            display: none;
+        }
+
+        /* =========================================
+           MAIN PORTAL STYLES
+        ========================================= */
+        header {
+            background: #ffffff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.8rem 1.5rem;
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-badge {
+            background: #ffffff;
+            border: 3px solid var(--red-main);
+            color: var(--red-main);
+            font-weight: 800;
+            font-size: 0.9rem;
+            padding: 4px 8px;
+            border-radius: 50px;
+            letter-spacing: 0.5px;
+            box-shadow: 0 2px 6px rgba(211, 18, 29, 0.2);
+        }
+
+        .logo-text h1 {
+            color: #0f172a;
+            font-size: 1.4rem;
+            font-weight: 800;
+            line-height: 1;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-text h1 span {
+            color: var(--red-main);
+        }
+
+        .logo-text p {
+            color: #64748b;
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            margin-top: 2px;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            list-style: none;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: #334155;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+            position: relative;
+            padding: 6px 0;
+        }
+
+        .nav-link.active, .nav-link:hover {
+            color: var(--red-main);
+        }
+
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--red-main);
+            border-radius: 2px;
+        }
+
+        .user-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .user-greeting {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #334155;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .user-greeting i {
+            color: var(--red-main);
+        }
+
+        .btn-logout {
+            background: var(--red-main);
+            color: #ffffff;
+            padding: 9px 18px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 12px rgba(211, 18, 29, 0.25);
+            transition: all 0.2s;
+        }
+
+        .btn-logout:hover {
+            background: var(--red-hover);
+            transform: translateY(-1px);
+        }
+
+        .three-dot-wrapper {
+            position: relative;
+        }
+
+        .btn-three-dot {
+            background: #f1f5f9;
+            color: #334155;
+            border: 1px solid #e2e8f0;
+            width: 38px;
+            height: 38px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.2s;
+        }
+
+        .btn-three-dot:hover {
+            background: #e2e8f0;
+            color: var(--red-main);
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 46px;
+            width: 200px;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 15px 30px -5px rgba(0, 0, 0, 0.15);
+            border: 1px solid #e2e8f0;
+            overflow: hidden;
+            z-index: 200;
+        }
+
+        .dropdown-menu.show {
+            display: block;
+        }
+
+        .dropdown-item {
+            width: 100%;
+            padding: 11px 16px;
+            border: none;
+            background: transparent;
+            text-align: left;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #334155;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+
+        .dropdown-item:hover {
+            background: #fff1f2;
+            color: var(--red-main);
+        }
+
+        .dropdown-divider {
+            height: 1px;
+            background: #f1f5f9;
+            margin: 4px 0;
+        }
+
+        .otp-row {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-send-otp {
+            padding: 0 14px;
+            background: #0f172a;
+            color: #ffffff;
+            border: none;
+            border-radius: 10px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background 0.2s;
+        }
+
+        .btn-send-otp:hover {
+            background: var(--red-main);
+        }
+
+        /* Modal Overlay */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(4px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        .modal-card {
+            background: #ffffff;
+            width: 100%;
+            max-width: 440px;
+            border-radius: 20px;
+            padding: 1.75rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            border: 1px solid #e2e8f0;
+        }
+
+        .modal-card.terms-modal-card {
+            max-width: 760px;
+            max-height: 88vh;
+            display: flex;
+            flex-direction: column;
+            padding: 0;
+            overflow: hidden;
+        }
+
+        .terms-modal-header {
+            background: linear-gradient(135deg, #d3121d 0%, #991b1b 100%);
+            color: #ffffff;
+            padding: 1.25rem 1.75rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .terms-modal-header h3 {
+            font-size: 1.2rem;
+            font-weight: 800;
+        }
+
+        .terms-modal-header p {
+            font-size: 0.78rem;
+            color: #fee2e2;
+            margin-top: 2px;
+        }
+
+        .terms-modal-body {
+            padding: 1.5rem 1.75rem;
+            overflow-y: auto;
+            font-size: 0.88rem;
+            line-height: 1.65;
+            color: #334155;
+        }
+
+        .terms-meta-bar {
+            background: #fff1f2;
+            border: 1px solid #fecaca;
+            border-radius: 10px;
+            padding: 10px 14px;
+            margin-bottom: 1.25rem;
+            font-size: 0.82rem;
+            color: #7f1d1d;
+        }
+
+        .terms-modal-body h4 {
+            font-size: 0.95rem;
+            font-weight: 800;
+            color: #0f172a;
+            margin: 1.1rem 0 0.4rem 0;
+            padding-left: 10px;
+            border-left: 3px solid var(--red-main);
+        }
+
+        .terms-modal-body ul {
+            padding-left: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .terms-modal-body ul li {
+            margin-bottom: 3px;
+        }
+
+        .terms-consent-highlight {
+            background: #f8fafc;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 12px 16px;
+            margin-top: 1.25rem;
+            font-weight: 600;
+            color: #0f172a;
+        }
+
+        .terms-modal-footer {
+            padding: 1rem 1.75rem;
+            background: #f8fafc;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.25rem;
+        }
+
+        .modal-header h3 {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: #0f172a;
+        }
+
+        .btn-close-modal {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            color: #ffffff;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn-close-modal.dark {
+            background: #f1f5f9;
+            color: #475569;
+        }
+
+        .btn-close-modal:hover {
+            background: #fee2e2;
+            color: var(--red-main);
+        }
+
+        /* Hero Banner */
+        .hero-section {
+            background: linear-gradient(135deg, #fff5f5 0%, #ffeae8 100%);
+            padding: 2.5rem 1.5rem 3rem 1.5rem;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid #fee2e2;
+        }
+
+        .hero-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .hero-content {
+            text-align: center;
+        }
+
+        .welcome-tag {
+            color: #475569;
+            font-size: 1.1rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .main-title {
+            font-size: 3.2rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 12px;
+        }
+
+        .main-title span {
+            color: var(--red-main);
+        }
+
+        .sub-title {
+            color: #334155;
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 25px;
+        }
+
+        .tags-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .tag-pill {
+            background: #ffffff;
+            border: 1px solid #fca5a5;
+            color: #1e293b;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .tag-pill i {
+            color: var(--red-main);
+        }
+
+        .hero-illustration {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Services Grid Section */
+        .services-section {
+            max-width: 1280px;
+            margin: -30px auto 40px auto;
+            padding: 0 1.5rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 18px;
+        }
+
+        .service-card {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 20px 15px 18px 15px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid #f1f5f9;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.12);
+        }
+
+        .card-icon {
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: #ffffff;
+            margin-bottom: 12px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+        }
+
+        .service-card.pdf .card-icon { background: var(--pdf-color); }
+        .service-card.img .card-icon { background: var(--img-color); }
+        .service-card.pvc .card-icon { background: var(--pvc-color); }
+        .service-card.other .card-icon { background: var(--other-color); }
+        .service-card.rtps .card-icon { background: var(--rtps-color); }
+        .service-card.aadhaar .card-icon { background: var(--aadhaar-color); }
+
+        .card-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .service-card.pdf .card-title { color: var(--pdf-color); }
+        .service-card.img .card-title { color: var(--img-color); }
+        .service-card.pvc .card-title { color: var(--pvc-color); }
+        .service-card.other .card-title { color: var(--other-color); }
+        .service-card.rtps .card-title { color: var(--rtps-color); }
+        .service-card.aadhaar .card-title { color: var(--aadhaar-color); }
+
+        .service-list {
+            list-style: none;
+            width: 100%;
+            text-align: left;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .service-list li {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: #334155;
+            padding: 3px 0;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .service-list li::before {
+            content: '•';
+            font-size: 1.2rem;
+        }
+
+        .service-card.pdf .service-list li::before { color: var(--pdf-color); }
+        .service-card.img .service-list li::before { color: var(--img-color); }
+        .service-card.pvc .service-list li::before { color: var(--pvc-color); }
+        .service-card.other .service-list li::before { color: var(--other-color); }
+        .service-card.rtps .service-list li::before { color: var(--rtps-color); }
+        .service-card.aadhaar .service-list li::before { color: var(--aadhaar-color); }
+
+        .btn-use {
+            width: 100%;
+            padding: 8px 12px;
+            border-radius: 8px;
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 0.85rem;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+
+        .btn-use:hover {
+            opacity: 0.9;
+        }
+
+        .service-card.pdf .btn-use { background: var(--pdf-color); }
+        .service-card.img .btn-use { background: var(--img-color); }
+        .service-card.pvc .btn-use { background: var(--pvc-color); }
+        .service-card.other .btn-use { background: var(--other-color); }
+        .service-card.rtps .btn-use { background: var(--rtps-color); }
+        .service-card.aadhaar .btn-use { background: var(--aadhaar-color); }
+
+        /* Features Ribbon */
+        .features-section {
+            max-width: 1280px;
+            margin: 0 auto 50px auto;
+            padding: 0 1.5rem;
+        }
+
+        .features-grid {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 18px 25px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            border: 1px solid #e2e8f0;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .feature-icon {
+            font-size: 1.8rem;
+            color: var(--red-main);
+            min-width: 35px;
+        }
+
+        .feature-text h4 {
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: #0f172a;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .feature-text p {
+            font-size: 0.72rem;
+            color: #64748b;
+            font-weight: 500;
+            margin-top: 1px;
+        }
+
+        /* Footer */
+        footer {
+            background: #0d0f12;
+            color: #ffffff;
+        }
+
+        .footer-main {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 40px 1.5rem;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr;
+            gap: 40px;
+        }
+
+        .footer-brand .brand-logo {
+            margin-bottom: 12px;
+        }
+
+        .footer-brand .logo-text h1 {
+            color: #ffffff;
+        }
+
+        .footer-brand p {
+            color: #94a3b8;
+            font-size: 0.85rem;
+            margin-top: 8px;
+        }
+
+        .footer-widget h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #f8fafc;
+        }
+
+        .quick-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 15px;
+            list-style: none;
+        }
+
+        .quick-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.2s;
+        }
+
+        .quick-links a:hover {
+            color: var(--red-main);
+        }
+
+        .contact-list {
+            list-style: none;
+        }
+
+        .contact-list li {
+            color: #cbd5e1;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .contact-list i {
+            color: var(--red-main);
+        }
+
+        /* Bottom Copyright Bar */
+        .bottom-bar {
+            background: var(--red-main);
+            color: #ffffff;
+            padding: 14px 1.5rem;
+            text-align: center;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 100%;
+            padding-left: max(1.5rem, calc((100vw - 1280px) / 2));
+            padding-right: max(1.5rem, calc((100vw - 1280px) / 2));
+        }
+
+        /* Custom Toast Notification */
+        #toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: #0f172a;
+            color: #ffffff;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: none;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            z-index: 9999;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .login-wrapper {
+                grid-template-columns: 1fr;
+                max-width: 560px;
+            }
+            .login-brand-panel {
+                padding: 2rem;
+            }
+            .login-features-list {
+                margin: 1.25rem 0;
+            }
+            .login-form-panel {
+                padding: 1.75rem;
+                max-height: none;
+            }
+            .hero-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .main-title {
+                font-size: 2.5rem;
+            }
+            .footer-main {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+            .bottom-bar {
+                flex-direction: column;
+                gap: 6px;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .form-grid-2 {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+            .nav-menu, .user-greeting {
+                display: none;
+            }
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .main-title {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =========================================
+         1. LOGIN / REGISTER DASHBOARD
+    ========================================= -->
+    <div id="login-dashboard">
+        <div class="login-wrapper">
+            <!-- Left Side: Branding & Highlights -->
+            <div class="login-brand-panel">
+                <div class="login-brand-header">
+                    <div class="login-logo-badge">RED ALL SERVICE</div>
+                    <h1>One Portal.<br>All Solutions.</h1>
+                    <p>Login or Register to access PDF tools, Image editing, PVC Crop, RTPS, and Aadhaar services in one secure dashboard.</p>
+                </div>
+
+                <ul class="login-features-list">
+                    <li><i class="fa-solid fa-bolt"></i> Fast & Reliable Digital Services</li>
+                    <li><i class="fa-solid fa-shield-halved"></i> 100% Safe & Encrypted Processing</li>
+                    <li><i class="fa-solid fa-clock"></i> 24x7 Instant Portal Access</li>
+                    <li><i class="fa-solid fa-file-contract"></i> Transparent Terms & Policies</li>
+                </ul>
+
+                <div class="login-brand-footer">
+                    © 2026 RED ALL SERVICE • Powered by RED SADOW<br>
+                    Effective Date: 22 December 2026
+                </div>
+            </div>
+
+            <!-- Right Side: Form Panel -->
+            <div class="login-form-panel">
+                <!-- Auth Tabs -->
+                <div class="auth-tabs">
+                    <button type="button" class="auth-tab active" id="tab-public" onclick="switchAuthTab('public')">
+                        <i class="fa-solid fa-user"></i> Public Login
+                    </button>
+                    <button type="button" class="auth-tab" id="tab-register" onclick="switchAuthTab('register')">
+                        <i class="fa-solid fa-user-plus"></i> Register
+                    </button>
+                    <button type="button" class="auth-tab official-tab" id="tab-official" onclick="switchAuthTab('official')">
+                        <i class="fa-solid fa-user-shield"></i> Official
+                    </button>
+                </div>
+
+                <div class="login-form-header">
+                    <h2 id="auth-title">Welcome Back</h2>
+                    <p id="auth-subtitle">Public sign in to access RED ALL SERVICE Home Page</p>
+                </div>
+
+                <!-- Error Alert Box -->
+                <div id="login-error" class="login-error">
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                    <span id="login-error-text">Invalid credentials.</span>
+                </div>
+
+                <!-- Success Alert Box -->
+                <div id="login-success" class="login-success">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <span id="login-success-text">Registration successful!</span>
+                </div>
+
+                <!-- =========================================
+                     1. PUBLIC LOGIN FORM (Updated with all fields)
+                ========================================= -->
+                <form id="login-form" onsubmit="handlePublicLogin(event)">
+                    <div class="form-group">
+                        <label for="username">User ID / Email *</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-user input-icon"></i>
+                            <input type="text" id="username" placeholder="Enter your User ID or Email" required autocomplete="username">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password *</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-lock input-icon"></i>
+                            <input type="password" id="password" placeholder="Enter your password" required autocomplete="current-password">
+                            <button type="button" class="toggle-password" onclick="togglePasswordVisibility('password', 'eye-icon')" aria-label="Toggle password visibility">
+                                <i class="fa-solid fa-eye" id="eye-icon"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label for="login-mobile">Mobile Number (Optional)</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-phone input-icon"></i>
+                                <input type="tel" id="login-mobile" placeholder="10-digit mobile number" maxlength="10">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="login-otp">OTP (Optional)</label>
+                            <div class="otp-row">
+                                <div class="input-wrapper" style="flex: 1;">
+                                    <i class="fa-solid fa-shield-halved input-icon"></i>
+                                    <input type="text" id="login-otp" placeholder="4-digit OTP" maxlength="4">
+                                </div>
+                                <button type="button" class="btn-send-otp" onclick="sendLoginOTP()">Send OTP</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="login-captcha-input">Captcha (Security Code) *</label>
+                        <div class="captcha-row">
+                            <div class="captcha-box" id="captcha-display">R7K2P</div>
+                            <button type="button" class="btn-refresh-captcha" onclick="generateCaptcha()" title="Refresh Captcha">
+                                <i class="fa-solid fa-rotate-right"></i>
+                            </button>
+                            <div class="input-wrapper" style="flex: 1;">
+                                <i class="fa-solid fa-keyboard input-icon"></i>
+                                <input type="text" id="login-captcha-input" placeholder="Enter security code" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-options">
+                        <label class="remember-me">
+                            <input type="checkbox" id="remember-me"> Remember Me
+                        </label>
+                        <a href="#" class="forgot-link" onclick="showToast('Contact support at +91 1234567890 to reset password.')">Forgot Password?</a>
+                    </div>
+
+                    <button type="submit" class="btn-login-submit">
+                        <span>Login • Sign In</span>
+                        <i class="fa-solid fa-arrow-right-to-bracket"></i>
+                    </button>
+                </form>
+
+                <!-- =========================================
+                     2. REGISTER FORM (All 12 Fields)
+                ========================================= -->
+                <form id="register-form" style="display: none;" onsubmit="handleRegister(event)">
+                    <div class="form-grid-2">
+                        <!-- 1. Full Name -->
+                        <div class="form-group">
+                            <label for="reg-name">1. Full Name *</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-id-badge input-icon"></i>
+                                <input type="text" id="reg-name" placeholder="Enter full name" required>
+                            </div>
+                        </div>
+
+                        <!-- 2. Date of Birth -->
+                        <div class="form-group">
+                            <label for="reg-dob">2. Date of Birth *</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-calendar-days input-icon"></i>
+                                <input type="date" id="reg-dob" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-grid-2">
+                        <!-- 3. Gender -->
+                        <div class="form-group">
+                            <label for="reg-gender">3. Gender *</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-venus-mars input-icon"></i>
+                                <select id="reg-gender" required>
+                                    <option value="">Select Gender</option>
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- 4. Mobile Number -->
+                        <div class="form-group">
+                            <label for="reg-mobile">4. Mobile Number *</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-phone input-icon"></i>
+                                <input type="tel" id="reg-mobile" placeholder="10-digit mobile number" maxlength="10" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-grid-2">
+                        <!-- 5. Email Address -->
+                        <div class="form-group">
+                            <label for="reg-email">5. Email Address *</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-envelope input-icon"></i>
+                                <input type="email" id="reg-email" placeholder="example@email.com" required>
+                            </div>
+                        </div>
+
+                        <!-- 8. Username -->
+                        <div class="form-group">
+                            <label for="reg-username">8. Username *</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-at input-icon"></i>
+                                <input type="text" id="reg-username" placeholder="Choose a username" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-grid-2">
+                        <!-- 6. State -->
+                        <div class="form-group">
+                            <label for="reg-state">6. State *</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-map-location-dot input-icon"></i>
+                                <select id="reg-state" onchange="updateDistricts()" required>
+                                    <option value="">Select State</option>
+                                    <option value="Bihar">Bihar</option>
+                                    <option value="Jharkhand">Jharkhand</option>
+                                    <option value="Uttar Pradesh">Uttar Pradesh</option>
+                                    <option value="West Bengal">West Bengal</option>
+                                    <option value="Delhi">Delhi</option>
+                                    <option value="Maharashtra">Maharashtra</option>
+                                    <option value="Other">Other State</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- 7. District -->
+                        <div class="form-group">
+                            <label for="reg-district">7. District *</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-location-dot input-icon"></i>
+                                <select id="reg-district" required>
+                                    <option value="">Select District</option>
+                                    <option value="Patna">Patna</option>
+                                    <option value="Gaya">Gaya</option>
+                                    <option value="Muzaffarpur">Muzaffarpur</option>
+                                    <option value="Bhagalpur">Bhagalpur</option>
+                                    <option value="Darbhanga">Darbhanga</option>
+                                    <option value="Other">Other District</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-grid-2">
+                        <!-- 9. Create Password -->
+                        <div class="form-group">
+                            <label for="reg-password">9. Create Password *</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-lock input-icon"></i>
+                                <input type="password" id="reg-password" placeholder="Min 4 chars" required>
+                                <button type="button" class="toggle-password" onclick="togglePasswordVisibility('reg-password', 'reg-eye-icon')" aria-label="Toggle password visibility">
+                                    <i class="fa-solid fa-eye" id="reg-eye-icon"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- 10. Confirm Password -->
+                        <div class="form-group">
+                            <label for="reg-confirm-password">10. Confirm Password *</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-lock input-icon"></i>
+                                <input type="password" id="reg-confirm-password" placeholder="Re-enter password" required>
+                                <button type="button" class="toggle-password" onclick="togglePasswordVisibility('reg-confirm-password', 'reg-eye-icon-2')" aria-label="Toggle password visibility">
+                                    <i class="fa-solid fa-eye" id="reg-eye-icon-2"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 11. Profile Photo -->
+                    <div class="form-group">
+                        <label for="reg-photo">11. Profile Photo</label>
+                        <div class="photo-upload-row">
+                            <div class="photo-preview-box" id="photo-preview">
+                                <i class="fa-solid fa-user"></i>
+                            </div>
+                            <div class="input-wrapper" style="flex: 1;">
+                                <i class="fa-solid fa-camera input-icon"></i>
+                                <input type="file" id="reg-photo" accept="image/*" onchange="previewProfilePhoto(event)">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 12. Terms & Conditions -->
+                    <div class="terms-consent-box">
+                        <label>
+                            <input type="checkbox" id="reg-terms" required>
+                            <span>
+                                I have read and agree to the <span class="terms-link" onclick="openTermsModal(event)">Terms &amp; Conditions</span> and Privacy Policy of RED ALL SERVICE.<br>
+                                <small style="color: #64748b;">"मैंने RED ALL SERVICE की नियम एवं शर्तें तथा गोपनीयता नीति पढ़ ली है और उनसे सहमत हूँ।"</small>
+                            </span>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn-login-submit">
+                        <span>Create Account</span>
+                        <i class="fa-solid fa-user-plus"></i>
+                    </button>
+                </form>
+
+                <!-- =========================================
+                     3. OFFICIAL LOGIN FORM
+                ========================================= -->
+                <form id="official-form" style="display: none;" onsubmit="handleOfficialLogin(event)">
+                    <div class="form-group">
+                        <label for="off-id">Official ID / Email</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-shield-halved input-icon"></i>
+                            <input type="text" id="off-id" placeholder="e.g. admin" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="off-password">Official Password</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-key input-icon"></i>
+                            <input type="password" id="off-password" placeholder="Enter official password" required>
+                            <button type="button" class="toggle-password" onclick="togglePasswordVisibility('off-password', 'off-eye-icon')" aria-label="Toggle password visibility">
+                                <i class="fa-solid fa-eye" id="off-eye-icon"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-login-submit btn-official-submit">
+                        <span>Open Official Dashboard</span>
+                        <i class="fa-solid fa-gauge-high"></i>
+                    </button>
+                </form>
+
+                <div class="demo-hint" id="demo-hint">
+                    Demo Public Login: Enter any <strong>User ID / Email</strong>, <strong>Password</strong> (min 4 chars) &amp; <strong>Captcha</strong>.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================
+         1.5. OFFICIAL DASHBOARD
+    ========================================= -->
+    <div id="official-dashboard">
+        <header class="official-header">
+            <div class="official-brand">
+                <div class="logo-badge" style="background: #ffffff;">RED</div>
+                <div>
+                    <h2 style="font-size: 1.15rem; font-weight: 800;">Official Control Dashboard</h2>
+                    <p style="font-size: 0.72rem; color: #94a3b8;">RED ALL SERVICE • Administration Panel</p>
+                </div>
+                <span class="official-badge">OFFICIAL</span>
+            </div>
+            <div class="user-actions">
+                <span class="user-greeting" style="color: #e2e8f0;">
+                    <i class="fa-solid fa-user-shield" style="color: #ef4444;"></i>
+                    <span id="display-official-name">Officer</span>
+                </span>
+                <button type="button" class="btn-logout" onclick="handleLogout()">
+                    <i class="fa-solid fa-right-from-bracket"></i> Logout
+                </button>
+            </div>
+        </header>
+
+        <div class="official-container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <h3>Total Applications</h3>
+                        <p>1,284</p>
+                    </div>
+                    <div class="stat-icon" style="background: #0284c7;">
+                        <i class="fa-solid fa-file-lines"></i>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <h3>Pending Verification</h3>
+                        <p>42</p>
+                    </div>
+                    <div class="stat-icon" style="background: #ea580c;">
+                        <i class="fa-solid fa-hourglass-half"></i>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <h3>Approved Today</h3>
+                        <p>118</p>
+                    </div>
+                    <div class="stat-icon" style="background: #16a34a;">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <h3>Registered Users</h3>
+                        <p id="stat-users-count">540</p>
+                    </div>
+                    <div class="stat-icon" style="background: #7c3aed;">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-panel">
+                <div class="panel-header">
+                    <h2>Recent Public Service Requests</h2>
+                    <button type="button" class="btn-action" onclick="showToast('Report exported successfully!')">
+                        <i class="fa-solid fa-download"></i> Export Report
+                    </button>
+                </div>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Application ID</th>
+                            <th>Applicant Name</th>
+                            <th>Service Type</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#RED-2026-101</td>
+                            <td>Rahul Kumar</td>
+                            <td>RTPS Income Certificate</td>
+                            <td>22 Dec 2026</td>
+                            <td><span class="status-pill status-pending">Pending</span></td>
+                            <td><button class="btn-action" onclick="showToast('Application #RED-2026-101 marked as Approved!')">Approve</button></td>
+                        </tr>
+                        <tr>
+                            <td>#RED-2026-102</td>
+                            <td>Priya Sharma</td>
+                            <td>PVC Aadhaar Print</td>
+                            <td>22 Dec 2026</td>
+                            <td><span class="status-pill status-approved">Approved</span></td>
+                            <td><button class="btn-action" onclick="showToast('Viewing details for #RED-2026-102')">View</button></td>
+                        </tr>
+                        <tr>
+                            <td>#RED-2026-103</td>
+                            <td>Amit Verma</td>
+                            <td>PDF Merge & Compress</td>
+                            <td>21 Dec 2026</td>
+                            <td><span class="status-pill status-review">In Review</span></td>
+                            <td><button class="btn-action" onclick="showToast('Opening verification for #RED-2026-103')">Verify</button></td>
+                        </tr>
+                        <tr>
+                            <td>#RED-2026-104</td>
+                            <td>Sneha Singh</td>
+                            <td>Caste Certificate (RTPS)</td>
+                            <td>21 Dec 2026</td>
+                            <td><span class="status-pill status-pending">Pending</span></td>
+                            <td><button class="btn-action" onclick="showToast('Application #RED-2026-104 marked as Approved!')">Approve</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================
+         2. MAIN PORTAL (Home Page)
+    ========================================= -->
+    <div id="main-portal">
+        <header>
+            <div class="nav-container">
+                <a href="#" class="brand-logo">
+                    <div class="logo-badge">RED</div>
+                    <div class="logo-text">
+                        <h1>RED <span>ALL SERVICE</span></h1>
+                        <p>ONE PORTAL. ALL SOLUTIONS.</p>
+                    </div>
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="#" class="nav-link active">Home</a></li>
+                    <li><a href="#services" class="nav-link">Services</a></li>
+                    <li><a href="#" class="nav-link">About Us</a></li>
+                    <li><a href="#" class="nav-link" onclick="openTermsModal(event)">Terms</a></li>
+                    <li><a href="#" class="nav-link">Contact Us</a></li>
+                </ul>
+                <div class="user-actions">
+                    <span class="user-greeting">
+                        <i class="fa-solid fa-circle-user"></i>
+                        <span id="display-username">User</span>
+                    </span>
+                    <button type="button" class="btn-logout" onclick="handleLogout()">
+                        <i class="fa-solid fa-right-from-bracket"></i> Logout
+                    </button>
+                    <div class="three-dot-wrapper">
+                        <button type="button" class="btn-three-dot" onclick="toggleThreeDotMenu(event)" aria-label="More options">
+                            <i class="fa-solid fa-ellipsis-vertical"></i>
+                        </button>
+                        <div class="dropdown-menu" id="three-dot-menu">
+                            <button type="button" class="dropdown-item" onclick="openProfileModal()">
+                                <i class="fa-solid fa-user-pen"></i> Edit Profile
+                            </button>
+                            <button type="button" class="dropdown-item" onclick="openTermsModal(event)">
+                                <i class="fa-solid fa-file-contract"></i> Terms &amp; Conditions
+                            </button>
+                            <button type="button" class="dropdown-item" onclick="showToast('Helpdesk: +91 1234567890')">
+                                <i class="fa-solid fa-headset"></i> Help &amp; Support
+                            </button>
+                            <div class="dropdown-divider"></div>
+                            <button type="button" class="dropdown-item" style="color: var(--red-main);" onclick="handleLogout()">
+                                <i class="fa-solid fa-right-from-bracket"></i> Logout
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Hero Banner Section -->
+        <section class="hero-section">
+            <div class="hero-container">
+                <div class="hero-content">
+                    <p class="welcome-tag">WELCOME TO</p>
+                    <h1 class="main-title"><span>RED</span> ALL SERVICE</h1>
+                    <p class="sub-title">Fast, Secure &amp; Reliable Online Services</p>
+                    <div class="tags-container">
+                        <span class="tag-pill"><i class="fa-solid fa-thumbs-up"></i> Easy to Use</span>
+                        <span class="tag-pill"><i class="fa-solid fa-shield-halved"></i> Secure &amp; Trusted</span>
+                        <span class="tag-pill"><i class="fa-solid fa-clock"></i> 24x7 Available</span>
+                        <span class="tag-pill"><i class="fa-solid fa-headset"></i> Quick Support</span>
+                    </div>
+                </div>
+                
+                <div class="hero-illustration">
+                    <svg viewBox="0 0 500 320" width="100%" height="auto" style="max-width: 420px; filter: drop-shadow(0 15px 25px rgba(0,0,0,0.12));">
+                        <rect x="80" y="40" width="340" height="210" rx="12" fill="#1e293b" />
+                        <rect x="90" y="50" width="320" height="190" rx="6" fill="#f8fafc" />
+                        <path d="M40 250 L460 250 L480 270 L20 270 Z" fill="#94a3b8" />
+                        <path d="M200 250 L300 250 L295 258 L205 258 Z" fill="#64748b" />
+                        <rect x="105" y="65" width="290" height="35" rx="4" fill="#ffffff" stroke="#e2e8f0" />
+                        <circle cx="125" cy="82.5" r="8" fill="#ef4444"/>
+                        <rect x="145" y="77.5" width="60" height="10" rx="3" fill="#cbd5e1"/>
+                        <rect x="105" y="110" width="85" height="115" rx="6" fill="#ffffff" stroke="#e2e8f0" />
+                        <rect x="200" y="110" width="85" height="115" rx="6" fill="#ffffff" stroke="#e2e8f0" />
+                        <rect x="295" y="110" width="100" height="115" rx="6" fill="#ffffff" stroke="#e2e8f0" />
+                        <g transform="translate(45, 70)">
+                            <rect x="0" y="0" width="55" height="70" rx="6" fill="#ef4444" />
+                            <text x="27.5" y="42" fill="#ffffff" font-weight="bold" font-size="13" text-anchor="middle">PDF</text>
+                        </g>
+                        <g transform="translate(40, 160)">
+                            <rect x="0" y="0" width="60" height="50" rx="6" fill="#0284c7" />
+                            <circle cx="20" cy="20" r="6" fill="#fef08a"/>
+                            <path d="M10 40 L25 25 L35 35 L45 20 L52 40 Z" fill="#ffffff"/>
+                        </g>
+                        <g transform="translate(400, 50)">
+                            <circle cx="30" cy="30" r="30" fill="#fee2e2"/>
+                            <path d="M30 15 L15 25 L45 25 Z M18 28 L22 28 L22 42 L18 42 Z M28 28 L32 28 L32 42 L28 42 Z M38 28 L42 28 L42 42 L38 42 Z M15 44 L45 44 L45 47 L15 47 Z" fill="#dc2626"/>
+                        </g>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section class="services-section" id="services">
+            <div class="services-grid">
+                <div class="service-card pdf">
+                    <div class="card-icon"><i class="fa-solid fa-file-pdf"></i></div>
+                    <h3 class="card-title">PDF Services</h3>
+                    <ul class="service-list">
+                        <li>PDF Merge</li>
+                        <li>PDF Split</li>
+                        <li>PDF Compress</li>
+                        <li>PDF to Image</li>
+                        <li>Image to PDF</li>
+                    </ul>
+                    <a href="#" class="btn-use" onclick="showToast('Opening PDF Services...')">Use Now <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+
+                <div class="service-card img">
+                    <div class="card-icon"><i class="fa-solid fa-image"></i></div>
+                    <h3 class="card-title">Image Services</h3>
+                    <ul class="service-list">
+                        <li>Image Resize</li>
+                        <li>Background Remove</li>
+                        <li>Image Compress</li>
+                        <li>Photo Enhancement</li>
+                    </ul>
+                    <a href="#" class="btn-use" onclick="showToast('Opening Image Services...')">Use Now <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+
+                <div class="service-card pvc">
+                    <div class="card-icon"><i class="fa-solid fa-id-card"></i></div>
+                    <h3 class="card-title">PVC Crop</h3>
+                    <ul class="service-list">
+                        <li>PVC Aadhaar Print</li>
+                        <li>PVC Voter Card Print</li>
+                        <li>PVC PAN Card Print</li>
+                    </ul>
+                    <a href="#" class="btn-use" onclick="showToast('Opening PVC Crop Tool...')">Use Now <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+
+                <div class="service-card other">
+                    <div class="card-icon"><i class="fa-solid fa-gear"></i></div>
+                    <h3 class="card-title">Other Services</h3>
+                    <ul class="service-list">
+                        <li>PAN Card Services</li>
+                        <li>Voter ID Services</li>
+                        <li>Railway Ticket</li>
+                        <li>Online Forms</li>
+                        <li>Government Schemes</li>
+                        <li>Utility Bill Payment</li>
+                    </ul>
+                    <a href="#" class="btn-use" onclick="showToast('Opening Other Services...')">Use Now <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+
+                <div class="service-card rtps">
+                    <div class="card-icon"><i class="fa-solid fa-building-columns"></i></div>
+                    <h3 class="card-title">RTPS Services</h3>
+                    <ul class="service-list">
+                        <li>Income Certificate</li>
+                        <li>Residence Certificate</li>
+                        <li>Caste Certificate</li>
+                        <li>Application Status Check</li>
+                    </ul>
+                    <a href="#" class="btn-use" onclick="showToast('Opening RTPS Services...')">Use Now <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+
+                <div class="service-card aadhaar">
+                    <div class="card-icon"><i class="fa-solid fa-fingerprint"></i></div>
+                    <h3 class="card-title">Aadhaar Services</h3>
+                    <ul class="service-list">
+                        <li>Aadhaar Download</li>
+                        <li>Aadhaar Update Guide</li>
+                        <li>VID Generate</li>
+                        <li>Aadhaar Verification</li>
+                    </ul>
+                    <a href="#" class="btn-use" onclick="showToast('Opening Aadhaar Services...')">Use Now <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Feature Ribbon -->
+        <section class="features-section">
+            <div class="features-grid">
+                <div class="feature-item">
+                    <i class="fa-solid fa-bolt feature-icon"></i>
+                    <div class="feature-text">
+                        <h4>FAST SERVICE</h4>
+                        <p>Quick &amp; Efficient Service Delivery</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <i class="fa-solid fa-lock feature-icon"></i>
+                    <div class="feature-text">
+                        <h4>SECURE PROCESSING</h4>
+                        <p>Your Data is Safe With Us</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <i class="fa-solid fa-thumbs-up feature-icon"></i>
+                    <div class="feature-text">
+                        <h4>EASY TO USE</h4>
+                        <p>Simple Steps, Great Experience</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <i class="fa-solid fa-headset feature-icon"></i>
+                    <div class="feature-text">
+                        <h4>24x7 SUPPORT</h4>
+                        <p>We are Always Here to Help</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <i class="fa-solid fa-shield-halved feature-icon"></i>
+                    <div class="feature-text">
+                        <h4>TRUSTED PLATFORM</h4>
+                        <p>Thousands of Users Trust Us</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <a href="#" class="brand-logo">
+                        <div class="logo-badge">RED</div>
+                        <div class="logo-text">
+                            <h1>RED <span>ALL SERVICE</span></h1>
+                        </div>
+                    </a>
+                    <p>One Stop Digital Service Portal</p>
+                </div>
+
+                <div class="footer-widget">
+                    <h3>Quick Links</h3>
+                    <ul class="quick-links">
+                        <li><a href="#">Home</a></li>
+                        <li>|</li>
+                        <li><a href="#services">Services</a></li>
+                        <li>|</li>
+                        <li><a href="#">About Us</a></li>
+                        <li>|</li>
+                        <li><a href="#" onclick="openTermsModal(event)">Terms &amp; Conditions</a></li>
+                        <li>|</li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-widget">
+                    <h3>Contact Us</h3>
+                    <ul class="contact-list">
+                        <li><i class="fa-solid fa-phone"></i> +91 1234567890</li>
+                        <li><i class="fa-solid fa-envelope"></i> support@redallservice.in</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="bottom-bar">
+                <div>© 2026 RED ALL SERVICE • Powered by RED SADOW</div>
+                <div>All Rights Reserved.</div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- =========================================
+         3. TERMS & CONDITIONS MODAL (Full Content)
+    ========================================= -->
+    <div class="modal-overlay" id="terms-modal">
+        <div class="modal-card terms-modal-card">
+            <div class="terms-modal-header">
+                <div>
+                    <h3>RED ALL SERVICE — TERMS &amp; CONDITIONS</h3>
+                    <p>नियम एवं शर्तें • Effective Date: 22 December 2026</p>
+                </div>
+                <button type="button" class="btn-close-modal" onclick="closeTermsModal()">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="terms-modal-body">
+                <div class="terms-meta-bar">
+                    <strong>Website Name:</strong> RED ALL SERVICE &nbsp;|&nbsp;
+                    <strong>Developer / Branding:</strong> © 2026 RED ALL SERVICE • Powered by RED SADOW &nbsp;|&nbsp;
+                    <strong>Effective Date:</strong> 22 December 2026
+                </div>
+
+                <p>RED ALL SERVICE में आपका स्वागत है। RED ALL SERVICE एक डिजिटल सर्विस पोर्टल है, जिसका उद्देश्य नागरिकों को विभिन्न ऑनलाइन डिजिटल सेवाएँ, सरकारी कार्यों से संबंधित जानकारी, आवेदन सहायता, दस्तावेज सेवाएँ और अन्य ऑनलाइन सुविधाएँ उपलब्ध कराना है। वेबसाइट का उपयोग करने से पहले सभी नियम एवं शर्तें ध्यानपूर्वक पढ़ें।</p>
+
+                <h4>1. Website Purpose</h4>
+                <p>RED ALL SERVICE के माध्यम से निम्न प्रकार की सेवाएँ उपलब्ध कराई जा सकती हैं:</p>
+                <ul>
+                    <li>Government Services Information</li>
+                    <li>Online Form Filling</li>
+                    <li>Government Scheme Assistance</li>
+                    <li>PAN Card &amp; Voter ID Related Services</li>
+                    <li>Document Printing &amp; Scanning</li>
+                    <li>PDF &amp; Image Tools</li>
+                    <li>Online Application Assistance</li>
+                    <li>Digital Documentation Services</li>
+                    <li>अन्य ऑनलाइन एवं डिजिटल सेवाएँ।</li>
+                </ul>
+
+                <h4>2. User Registration</h4>
+                <ul>
+                    <li>रजिस्ट्रेशन के समय सही जानकारी देना अनिवार्य है।</li>
+                    <li>गलत या फर्जी जानकारी देना प्रतिबंधित है।</li>
+                    <li>यूजर अपने Login ID और Password की सुरक्षा के लिए जिम्मेदार होगा।</li>
+                    <li>किसी अन्य व्यक्ति का अकाउंट बिना अनुमति इस्तेमाल नहीं किया जा सकता।</li>
+                </ul>
+
+                <h4>3. Personal Information &amp; Documents</h4>
+                <ul>
+                    <li>अपलोड किए गए दस्तावेज सही और वैध होने चाहिए।</li>
+                    <li>किसी दूसरे व्यक्ति के दस्तावेज बिना अनुमति अपलोड नहीं किए जा सकते।</li>
+                    <li>व्यक्तिगत जानकारी का उपयोग Privacy Policy के अनुसार किया जाएगा।</li>
+                    <li>संवेदनशील दस्तावेजों को केवल वैध और अधिकृत उद्देश्य के लिए इस्तेमाल किया जाएगा।</li>
+                </ul>
+
+                <h4>4. Government Services Disclaimer</h4>
+                <p>RED ALL SERVICE एक स्वतंत्र डिजिटल सर्विस पोर्टल है। यह किसी सरकारी विभाग या मंत्रालय की आधिकारिक वेबसाइट नहीं है, जब तक किसी विशेष सेवा के लिए स्पष्ट रूप से ऐसा उल्लेख न हो। सरकारी आवेदन की स्वीकृति, प्रमाणपत्र जारी करना और सरकारी लाभ प्रदान करना संबंधित सरकारी विभाग के अधिकार क्षेत्र में आता है।</p>
+
+                <h4>5. Payment &amp; Service Charges</h4>
+                <ul>
+                    <li>कुछ सेवाएँ Free और कुछ Paid हो सकती हैं।</li>
+                    <li>भुगतान से पहले सेवा शुल्क स्पष्ट दिखाया जाएगा।</li>
+                    <li>सरकारी शुल्क और पोर्टल सेवा शुल्क अलग-अलग दिखाए जाएंगे।</li>
+                    <li>Refund लागू Refund Policy के अनुसार होगा।</li>
+                </ul>
+
+                <h4>6. Application Processing</h4>
+                <ul>
+                    <li>आवेदन जमा करने से पहले जानकारी जांचना यूजर की जिम्मेदारी है।</li>
+                    <li>गलत जानकारी के कारण आवेदन अस्वीकार हो सकता है।</li>
+                    <li>आवेदन की स्थिति उपलब्ध होने पर Dashboard में दिखाई जाएगी।</li>
+                    <li>किसी सरकारी आवेदन की स्वीकृति की गारंटी RED ALL SERVICE नहीं देता।</li>
+                </ul>
+
+                <h4>7. Prohibited Activities</h4>
+                <p>निम्न कार्य प्रतिबंधित हैं:</p>
+                <ul>
+                    <li>फर्जी दस्तावेज अपलोड करना।</li>
+                    <li>गलत जानकारी देना।</li>
+                    <li>वेबसाइट हैक करने का प्रयास।</li>
+                    <li>गैरकानूनी कार्यों के लिए सेवाओं का इस्तेमाल।</li>
+                    <li>फर्जी सरकारी प्रमाणपत्र बनाना।</li>
+                    <li>वेबसाइट को नुकसान पहुंचाना।</li>
+                </ul>
+
+                <h4>8. Account Security</h4>
+                <p>RED ALL SERVICE यूजर अकाउंट की सुरक्षा के लिए उचित तकनीकी उपाय अपनाने का प्रयास करेगा। यूजर को अपना पासवर्ड सुरक्षित रखना चाहिए।</p>
+
+                <h4>9. Website Availability</h4>
+                <p>तकनीकी समस्या, सर्वर मेंटेनेंस या इंटरनेट की समस्या के कारण सेवाएँ अस्थायी रूप से प्रभावित हो सकती हैं।</p>
+
+                <h4>10. Intellectual Property</h4>
+                <p>RED ALL SERVICE का मूल लोगो, वेबसाइट डिजाइन, टेक्स्ट, ग्राफिक्स और अन्य मौलिक सामग्री लागू बौद्धिक संपदा कानूनों के अधीन सुरक्षित है।</p>
+
+                <h4>11. Third-Party Services</h4>
+                <p>वेबसाइट पर उपलब्ध बाहरी लिंक या सेवाएँ संबंधित Third-Party की शर्तों और नीतियों के अधीन होंगी।</p>
+
+                <h4>12. Account Suspension</h4>
+                <p>नियमों का उल्लंघन, फर्जी जानकारी या गैरकानूनी गतिविधि पाए जाने पर अकाउंट को लागू प्रक्रिया के अनुसार प्रतिबंधित किया जा सकता है।</p>
+
+                <h4>13. Changes to Terms</h4>
+                <p>RED ALL SERVICE समय-समय पर इन नियमों में बदलाव कर सकता है। नवीनतम नियम इसी पेज पर प्रकाशित किए जाएंगे।</p>
+
+                <h4>14. Legal Compliance</h4>
+                <p>वेबसाइट का उपयोग भारत में लागू कानूनों के अनुसार किया जाना चाहिए।</p>
+
+                <h4>15. Contact &amp; Support</h4>
+                <p>किसी भी शिकायत, सुझाव या सहायता के लिए वेबसाइट के Contact Us और Help &amp; Support सेक्शन का उपयोग करें।</p>
+
+                <div class="terms-consent-highlight">
+                    <div style="color: var(--red-main); font-size: 0.8rem; margin-bottom: 4px;">USER CONSENT</div>
+                    <p>"I have read and agree to the Terms &amp; Conditions and Privacy Policy of RED ALL SERVICE."</p>
+                    <p style="margin-top: 4px; font-weight: 500;">"मैंने RED ALL SERVICE की नियम एवं शर्तें तथा गोपनीयता नीति पढ़ ली है और उनसे सहमत हूँ।"</p>
+                </div>
+
+                <p style="text-align: center; margin-top: 1rem; font-size: 0.8rem; color: #64748b;">
+                    © 2026 RED ALL SERVICE • Powered by RED SADOW • All Rights Reserved.
+                </p>
+            </div>
+
+            <div class="terms-modal-footer">
+                <span style="font-size: 0.78rem; color: #64748b;">© 2026 RED ALL SERVICE</span>
+                <div style="display: flex; gap: 10px;">
+                    <button type="button" class="btn-action" style="background: #e2e8f0; color: #0f172a; padding: 9px 16px;" onclick="closeTermsModal()">Close</button>
+                    <button type="button" class="btn-action" style="background: var(--red-main); padding: 9px 18px;" onclick="acceptTermsAndClose()">
+                        <i class="fa-solid fa-check"></i> I Agree &amp; Accept
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Edit Modal -->
+    <div class="modal-overlay" id="profile-modal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-user-pen" style="color: var(--red-main); margin-right: 6px;"></i> Edit Profile</h3>
+                <button type="button" class="btn-close-modal dark" onclick="closeProfileModal()">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form onsubmit="saveProfileEdit(event)">
+                <div class="form-group">
+                    <label for="edit-fullname">Full Name</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-user input-icon"></i>
+                        <input type="text" id="edit-fullname" placeholder="Enter full name" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="edit-mobile">Mobile Number / Username</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-phone input-icon"></i>
+                        <input type="text" id="edit-mobile" placeholder="Enter mobile number" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="edit-email">Email Address</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-envelope input-icon"></i>
+                        <input type="email" id="edit-email" placeholder="example@email.com">
+                    </div>
+                </div>
+                <button type="submit" class="btn-login-submit">
+                    <span>Save Changes</span>
+                    <i class="fa-solid fa-floppy-disk"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification Element -->
+    <div id="toast">
+        <i class="fa-solid fa-circle-info" style="color: #ef4444;"></i>
+        <span id="toast-message"></span>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        let currentCaptcha = '';
+        let generatedLoginOTP = null;
+
+        const stateDistrictMap = {
+            "Bihar": ["Patna", "Gaya", "Muzaffarpur", "Bhagalpur", "Darbhanga", "Purnia", "Begusarai", "Nalanda", "Saran", "Vaishali", "Other"],
+            "Jharkhand": ["Ranchi", "Dhanbad", "Jamshedpur", "Bokaro", "Hazaribagh", "Deoghar", "Other"],
+            "Uttar Pradesh": ["Lucknow", "Varanasi", "Patna Border / Ballia", "Prayagraj", "Kanpur", "Agra", "Noida", "Gorakhpur", "Other"],
+            "West Bengal": ["Kolkata", "Howrah", "Darjeeling", "Siliguri", "Asansol", "Malda", "Other"],
+            "Delhi": ["New Delhi", "Central Delhi", "North Delhi", "South Delhi", "East Delhi", "West Delhi"],
+            "Maharashtra": ["Mumbai", "Pune", "Nagpur", "Thane", "Nashik", "Other"],
+            "Other": ["Other District"]
+        };
+
+        function updateDistricts() {
+            const state = document.getElementById('reg-state').value;
+            const districtSelect = document.getElementById('reg-district');
+            districtSelect.innerHTML = '<option value="">Select District</option>';
+            const districts = stateDistrictMap[state] || ["Other District"];
+            districts.forEach(d => {
+                const opt = document.createElement('option');
+                opt.value = d;
+                opt.textContent = d;
+                districtSelect.appendChild(opt);
+            });
+        }
+
+        function previewProfilePhoto(event) {
+            const file = event.target.files[0];
+            const preview = document.getElementById('photo-preview');
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    preview.innerHTML = '<img src="' + e.target.result + '" alt="Profile Preview">';
+                };
+                reader.readAsDataURL(file);
+            } else {
+                preview.innerHTML = '<i class="fa-solid fa-user"></i>';
+            }
+        }
+
+        function generateCaptcha() {
+            const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+            let code = '';
+            for (let i = 0; i < 5; i++) {
+                code += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            currentCaptcha = code;
+            document.getElementById('captcha-display').textContent = code;
+            document.getElementById('login-captcha-input').value = '';
+        }
+
+        function sendLoginOTP() {
+            const mobile = document.getElementById('login-mobile').value.trim();
+            if (mobile.length < 10) {
+                showToast('Pehle valid 10-digit Mobile Number dalein.');
+                return;
+            }
+            generatedLoginOTP = Math.floor(1000 + Math.random() * 9000).toString();
+            showToast('Demo Login OTP sent to ' + mobile + ': ' + generatedLoginOTP);
+        }
+
+        function openTermsModal(event) {
+            if (event) event.preventDefault();
+            document.getElementById('terms-modal').classList.add('show');
+        }
+
+        function closeTermsModal() {
+            document.getElementById('terms-modal').classList.remove('show');
+        }
+
+        function acceptTermsAndClose() {
+            const checkbox = document.getElementById('reg-terms');
+            if (checkbox) checkbox.checked = true;
+            closeTermsModal();
+            showToast('Terms & Conditions accepted!');
+        }
+
+        function toggleThreeDotMenu(event) {
+            event.stopPropagation();
+            const menu = document.getElementById('three-dot-menu');
+            menu.classList.toggle('show');
+        }
+
+        document.addEventListener('click', function() {
+            const menu = document.getElementById('three-dot-menu');
+            if (menu) menu.classList.remove('show');
+        });
+
+        function openProfileModal() {
+            document.getElementById('three-dot-menu').classList.remove('show');
+            const currentUser = sessionStorage.getItem('red_portal_user') || 'User';
+            const profile = JSON.parse(localStorage.getItem('red_portal_profile_' + currentUser) || '{}');
+            document.getElementById('edit-fullname').value = profile.fullName || currentUser;
+            document.getElementById('edit-mobile').value = profile.mobile || currentUser;
+            document.getElementById('edit-email').value = profile.email || '';
+            document.getElementById('profile-modal').classList.add('show');
+        }
+
+        function closeProfileModal() {
+            document.getElementById('profile-modal').classList.remove('show');
+        }
+
+        function saveProfileEdit(event) {
+            event.preventDefault();
+            const currentUser = sessionStorage.getItem('red_portal_user') || 'User';
+            const fullName = document.getElementById('edit-fullname').value.trim();
+            const mobile = document.getElementById('edit-mobile').value.trim();
+            const email = document.getElementById('edit-email').value.trim();
+            localStorage.setItem('red_portal_profile_' + currentUser, JSON.stringify({ fullName, mobile, email }));
+            document.getElementById('display-username').textContent = fullName;
+            closeProfileModal();
+            showToast('Profile successfully updated!');
+        }
+
+        function switchAuthTab(mode) {
+            const tabPublic = document.getElementById('tab-public');
+            const tabRegister = document.getElementById('tab-register');
+            const tabOfficial = document.getElementById('tab-official');
+            const formPublic = document.getElementById('login-form');
+            const formRegister = document.getElementById('register-form');
+            const formOfficial = document.getElementById('official-form');
+            const title = document.getElementById('auth-title');
+            const subtitle = document.getElementById('auth-subtitle');
+            const hint = document.getElementById('demo-hint');
+
+            document.getElementById('login-error').style.display = 'none';
+            document.getElementById('login-success').style.display = 'none';
+            tabPublic.classList.remove('active');
+            tabRegister.classList.remove('active');
+            tabOfficial.classList.remove('active');
+            formPublic.style.display = 'none';
+            formRegister.style.display = 'none';
+            formOfficial.style.display = 'none';
+
+            if (mode === 'public') {
+                tabPublic.classList.add('active');
+                formPublic.style.display = 'block';
+                title.textContent = 'Welcome Back';
+                subtitle.textContent = 'Public sign in to access RED ALL SERVICE Home Page';
+                hint.innerHTML = 'Demo Public Login: Enter any <strong>User ID / Email</strong>, <strong>Password</strong> (min 4 chars) &amp; <strong>Captcha</strong>.';
+                generateCaptcha();
+            } else if (mode === 'register') {
+                tabRegister.classList.add('active');
+                formRegister.style.display = 'block';
+                title.textContent = 'Create Account';
+                subtitle.textContent = 'Register with your details & accept RED ALL SERVICE Terms';
+                hint.innerHTML = 'After registration, log in using the <strong>Public Login</strong> tab.';
+            } else if (mode === 'official') {
+                tabOfficial.classList.add('active');
+                formOfficial.style.display = 'block';
+                title.textContent = 'Official Login';
+                subtitle.textContent = 'Authorized personnel only • Opens Admin Dashboard';
+                hint.innerHTML = 'Demo Official Login: ID <strong>admin</strong> | Password <strong>admin123</strong> (or any 4+ chars).';
+            }
+        }
+
+        function togglePasswordVisibility(inputId, iconId) {
+            const passwordInput = document.getElementById(inputId);
+            const eyeIcon = document.getElementById(iconId);
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                eyeIcon.classList.remove('fa-eye');
+                eyeIcon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                eyeIcon.classList.remove('fa-eye-slash');
+                eyeIcon.classList.add('fa-eye');
+            }
+        }
+
+        function handleRegister(event) {
+            event.preventDefault();
+            const fullName = document.getElementById('reg-name').value.trim();
+            const dob = document.getElementById('reg-dob').value;
+            const gender = document.getElementById('reg-gender').value;
+            const mobile = document.getElementById('reg-mobile').value.trim();
+            const email = document.getElementById('reg-email').value.trim();
+            const state = document.getElementById('reg-state').value;
+            const district = document.getElementById('reg-district').value;
+            const username = document.getElementById('reg-username').value.trim();
+            const password = document.getElementById('reg-password').value.trim();
+            const confirmPassword = document.getElementById('reg-confirm-password').value.trim();
+            const termsAccepted = document.getElementById('reg-terms').checked;
+
+            const errorBox = document.getElementById('login-error');
+            const errorText = document.getElementById('login-error-text');
+            const successBox = document.getElementById('login-success');
+            const successText = document.getElementById('login-success-text');
+
+            if (password.length < 4) {
+                errorText.textContent = 'Password must be at least 4 characters long.';
+                errorBox.style.display = 'flex';
+                successBox.style.display = 'none';
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                errorText.textContent = 'Password and Confirm Password do not match!';
+                errorBox.style.display = 'flex';
+                successBox.style.display = 'none';
+                return;
+            }
+
+            if (!termsAccepted) {
+                errorText.textContent = 'Please accept the Terms & Conditions to register.';
+                errorBox.style.display = 'flex';
+                successBox.style.display = 'none';
+                return;
+            }
+
+            const users = JSON.parse(localStorage.getItem('red_portal_users') || '[]');
+            users.push({ fullName, dob, gender, mobile, email, state, district, username, password });
+            localStorage.setItem('red_portal_users', JSON.stringify(users));
+
+            document.getElementById('register-form').reset();
+            document.getElementById('photo-preview').innerHTML = '<i class="fa-solid fa-user"></i>';
+            switchAuthTab('public');
+            document.getElementById('username').value = username;
+            successText.textContent = 'Account created successfully! Please login now.';
+            successBox.style.display = 'flex';
+            showToast('Registration complete for ' + fullName + '!');
+        }
+
+        function handlePublicLogin(event) {
+            event.preventDefault();
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value.trim();
+            const captchaInput = document.getElementById('login-captcha-input').value.trim().toUpperCase();
+            const errorBox = document.getElementById('login-error');
+            const errorText = document.getElementById('login-error-text');
+
+            if (username.length < 3) {
+                errorText.textContent = 'Please enter a valid User ID / Email.';
+                errorBox.style.display = 'flex';
+                return;
+            }
+
+            if (password.length < 4) {
+                errorText.textContent = 'Password must be at least 4 characters long.';
+                errorBox.style.display = 'flex';
+                return;
+            }
+
+            if (captchaInput !== currentCaptcha) {
+                errorText.textContent = 'Invalid Captcha security code! Please try again.';
+                errorBox.style.display = 'flex';
+                generateCaptcha();
+                return;
+            }
+
+            errorBox.style.display = 'none';
+            document.getElementById('display-username').textContent = username;
+            sessionStorage.setItem('red_portal_user', username);
+            sessionStorage.setItem('red_portal_role', 'public');
+
+            document.getElementById('login-dashboard').style.display = 'none';
+            document.getElementById('official-dashboard').style.display = 'none';
+            document.getElementById('main-portal').style.display = 'block';
+            window.scrollTo(0, 0);
+
+            showToast('Welcome, ' + username + '! Public Home Page opened.');
+        }
+
+        function handleOfficialLogin(event) {
+            event.preventDefault();
+            const officialId = document.getElementById('off-id').value.trim();
+            const officialPass = document.getElementById('off-password').value.trim();
+            const errorBox = document.getElementById('login-error');
+            const errorText = document.getElementById('login-error-text');
+
+            if (officialId.length < 3 || officialPass.length < 4) {
+                errorText.textContent = 'Enter a valid Official ID and Password (min 4 chars).';
+                errorBox.style.display = 'flex';
+                return;
+            }
+
+            errorBox.style.display = 'none';
+            document.getElementById('display-official-name').textContent = officialId;
+            sessionStorage.setItem('red_portal_user', officialId);
+            sessionStorage.setItem('red_portal_role', 'official');
+
+            const regUsers = JSON.parse(localStorage.getItem('red_portal_users') || '[]');
+            document.getElementById('stat-users-count').textContent = 540 + regUsers.length;
+
+            document.getElementById('login-dashboard').style.display = 'none';
+            document.getElementById('main-portal').style.display = 'none';
+            document.getElementById('official-dashboard').style.display = 'block';
+            window.scrollTo(0, 0);
+
+            showToast('Official Login successful! Dashboard opened.');
+        }
+
+        function handleLogout() {
+            sessionStorage.removeItem('red_portal_user');
+            sessionStorage.removeItem('red_portal_role');
+            document.getElementById('login-form').reset();
+            document.getElementById('official-form').reset();
+            document.getElementById('main-portal').style.display = 'none';
+            document.getElementById('official-dashboard').style.display = 'none';
+            document.getElementById('login-dashboard').style.display = 'flex';
+            generateCaptcha();
+            window.scrollTo(0, 0);
+            showToast('You have been logged out.');
+        }
+
+        let toastTimer;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = message;
+            toast.style.display = 'flex';
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.style.display = 'none';
+            }, 3000);
+        }
+
+        window.onload = function() {
+            generateCaptcha();
+            const savedUser = sessionStorage.getItem('red_portal_user');
+            const savedRole = sessionStorage.getItem('red_portal_role');
+            if (savedUser && savedRole === 'official') {
+                document.getElementById('display-official-name').textContent = savedUser;
+                document.getElementById('login-dashboard').style.display = 'none';
+                document.getElementById('main-portal').style.display = 'none';
+                document.getElementById('official-dashboard').style.display = 'block';
+            } else if (savedUser) {
+                document.getElementById('display-username').textContent = savedUser;
+                document.getElementById('login-dashboard').style.display = 'none';
+                document.getElementById('official-dashboard').style.display = 'none';
+                document.getElementById('main-portal').style.display = 'block';
+            }
+        };
+    </script>
+</body>
+</html>
